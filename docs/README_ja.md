@@ -1,317 +1,281 @@
+
 <h1 align="center">👁️ Agent Reach</h1>
 
 <p align="center">
-  <strong>AIエージェントにワンクリックでインターネット全体へのアクセスを</strong>
+  <strong>いつもの AI で Reddit のスレッド、YouTube の字幕、小紅書（RedNote）の投稿を読む</strong>
+</p>
+
+<p align="center">
+  Claude Code、Codex、Cursor、OpenClaw などで使える無料のオープンソースツールです。<br>
+  ChatGPT や Claude がリモート MCP に対応していれば、<a href="https://agent-reach.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_content=hero">Agent Reach Cloud</a> をインストール不要で使えます。
+</p>
+
+<p align="center">
+  <a href="https://trendshift.io/repositories/24387"><img src="https://trendshift.io/api/badge/repositories/24387" alt="Trendshift GitHub Trending #1 Repository of the Day"></a>
+  <a href="https://star-history.com/#fcmyoo/Agent-Reach&Date"><img src="https://api.star-history.com/badge?repo=fcmyoo/Agent-Reach" alt="Star History Rank" width="196" height="55"></a>
 </p>
 
 <p align="center">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://github.com/fcmyoo/Agent-Reach/stargazers"><img src="https://img.shields.io/github/stars/fcmyoo/Agent-Reach?style=for-the-badge" alt="GitHub Stars"></a>
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/Follow-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="Follow @iamneopan on X"></a>
 </p>
 
 <p align="center">
-  <a href="#クイックスタート">クイックスタート</a> · <a href="../README.md">中文</a> · <a href="README_en.md">English</a> · <a href="README_ko.md">한국어</a> · <a href="#対応プラットフォーム">プラットフォーム</a> · <a href="#設計思想">設計思想</a>
+  <a href="#無料でローカルにインストール">無料でローカルにインストール</a> · <a href="https://agent-reach.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_content=nav">クラウド版</a>
+</p>
+
+<p align="center" dir="ltr">
+  <a href="../README.md">简体中文</a> &ensp;
+  <a href="README_en.md">English</a> &ensp;
+  <strong>日本語</strong> &ensp;
+  <a href="README_ko.md">한국어</a> &ensp;
+  <a href="README_es.md">Español</a> &ensp;
+  <a href="README_pt-BR.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a href="README_ar.md">العربية</a>
+</p>
+
+<p align="center">
+  💬 使い方の質問や対応サービスのリクエストは <a href="https://discord.gg/FN6hpGrYKg">Discord</a> へ。活用例も紹介しています。
 </p>
 
 ---
 
-## なぜ Agent Reach？
+## ❤️ スポンサー
 
-AIエージェントはすでにインターネットにアクセスできます。しかし「ネットに繋がる」はほんの始まりに過ぎません。
+> [スポンサー掲載のお問い合わせ](mailto:neo@agent-reach.ai)
 
-最も価値のある情報は、さまざまなSNSやニッチなプラットフォームに散らばっています：Twitterの議論、Redditのフィードバック、YouTubeのチュートリアル、小紅書のレビュー、Bilibiliの動画、GitHubのアクティビティ… **これらこそ情報密度が最も高い場所です**。しかし、各プラットフォームにはそれぞれ障壁があります：
+<details>
+<summary>スポンサーの紹介を見る</summary>
 
-| 課題 | 現実 |
-|------|------|
-| Twitter API | 従量課金、中程度の利用で月額約$215 |
-| Reddit | サーバーIPが403でブロックされる |
-| 小紅書 | 閲覧にログインが必要 |
-| Bilibili | 海外/サーバーIPをブロック |
+<table>
+<tr>
+<td width="180" align="center"><a href="https://get.brightdata.com/bdenai"><img src="assets/sponsors/brightdata.png" alt="Bright Data" width="150"></a></td>
+<td><a href="https://get.brightdata.com/bdenai">Bright Data</a> | 世界有数の Web データ収集基盤です。Scraper Studio では、集めたいデータを言葉で説明するだけで、コードを書かずにスクレイパーを作れます。Web Unlocker はボット対策を回避し、Amazon、Google、LinkedIn、TikTok など、データを取得しにくいサイトからの収集を可能にします。EC、SNS、検索、地図などの分野で 350 種類以上の API 連携をすぐに利用できます。世界各地の家庭用回線に割り当てられた 1 億 5,000 万以上の IP アドレスで、安定したデータ収集を支えます。毎月 5,000 リクエストまで無料です。<a href="https://get.brightdata.com/bdenai">無料で登録</a></td>
+</tr>
+<tr>
+<td width="180" align="center"><a href="https://www.rapidproxy.io/?ref=pann"><img src="assets/sponsors/rapidproxy.png" alt="Rapidproxy" width="150"></a></td>
+<td><a href="https://www.rapidproxy.io/?ref=pann">RapidProxy</a> は、安定した住宅用プロキシを提供する開発者向けのデータ収集サービスです。世界 200 以上の国・地域で 9,000 万以上の住宅用 IP アドレスを利用でき、IP の自動切り替えや細かな地域指定にも対応しています。Web スクレイピング、AI の学習データ収集やモデルの訓練、SEO のモニタリング、EC 分析などに活用できます。Playwright、Selenium、Puppeteer などの主要な自動化フレームワークと組み合わせて使えます。購入した通信量に有効期限はなく、料金は 1 GB あたり 0.55 米ドルからです。<a href="https://www.rapidproxy.io/?ref=pann">無料で試す</a></td>
+</tr>
+<tr>
+<td width="180" align="center"><a href="https://www.browseract.ai/Agent"><img src="assets/sponsors/browseract.png" alt="BrowserAct" width="150"></a></td>
+<td><a href="https://www.browseract.ai/Agent">BrowserAct</a> は、Amazon、LinkedIn、X、Google マップなど、構造が複雑なサイトからデータを抽出します。欲しい情報を言葉で伝えると、エージェントが実際のブラウザでページの操作手順を調べ、動作を検証します。その手順をもとに繰り返し使えるデータ収集ボットを作り、結果を構造化して返します。スクレイパーの自作やコーディングは不要です。ステルスブラウジング、CAPTCHA 処理、高品質な住宅用プロキシを組み合わせ、安定したデータ収集を支えます。新規登録時に 1,000 クレジットが付与されます。<a href="https://www.browseract.ai/Agent">無料で試す</a></td>
+</tr>
+<tr>
+<td width="180" align="center"><a href="https://www.tencentcloud.com/act/pro/intl-openclaw?referral_code=G76Y819A&amp;lang=en&amp;pg="><img src="assets/sponsors/tencent-cloud.svg" alt="OpenClaw on Tencent Cloud" width="150"></a></td>
+<td>Tencent Cloud Lighthouse なら、数秒で OpenClaw をデプロイできます。チャットで Agent Reach に接続すると、OpenClaw からインターネット上の情報を取得できるようになります。</td>
+</tr>
+</table>
 
-エージェントをこれらのプラットフォームに接続するには、ツールを探し、依存関係をインストールし、設定をデバッグする必要があります — ひとつずつ。
+</details>
 
-**Agent Reach はこれを1つのコマンドにまとめます：**
+---
+
+## Agent Reach でできること
+
+AI の Web 検索で投稿のタイトルは見つかっても、本文やコメントまでは読めないことがあります。Agent Reach を使うと、エージェントが各サービスから次のような情報を直接取得できます。
+
+- **掲示板や SNS の投稿とコメント**をまとめて読めます。Reddit のスレッドや X の投稿・プロフィールのほか、ログインが必要な求人票にも対応しています。
+- **動画やポッドキャストの内容**をテキストで読めます。YouTube と Bilibili では字幕を取得でき、YouTube の動画や小宇宙（Xiaoyuzhou）のポッドキャストは、音声から文字を起こすこともできます。
+- **後から分析しやすい形式**で、GitHub のリポジトリや Issue、プルリクエストでのやり取り、フォーラムの投稿と返信、リアルタイムの株価などを取得できます。
+- **中国語圏のサービス**にも対応しています。小紅書（RedNote）、Bilibili、V2EX、雪球（Xueqiu）など、一般の Web 検索では見つけにくい情報も調べられます。
+
+使うたびにコマンドを入力する必要はありません。たとえば、こんなふうに AI に頼めます。
+
+- 「Notion と Obsidian の両方を使った人の感想を Reddit で探して。評価の高いコメントも読んで、それぞれの良いところと不便なところをまとめて」
+- 「この YouTube 動画の字幕を読んで、要点をまとめて」
+- 「この商品の中国での評判を、小紅書（RedNote）と Bilibili の最近の投稿から調べて」
+
+---
+
+## オープンソース版とクラウド版の選び方
+
+| | オープンソース版（このリポジトリ） | 公式クラウド版 [Agent Reach Cloud](https://agent-reach.ai/?utm_source=github&utm_medium=readme&utm_content=two_ways) |
+|---|---|---|
+| **向いている使い方** | 手元のエージェントから、必要に応じて自分のアカウントで各サービスを利用する | Web やスマホから使う。端末へのインストールやサブアカウントの管理を省く |
+| **実行環境** | 手元の PC。エージェントにローカルコマンドの実行権限が必要 | Agent Reach チームが運用するクラウド。接続にはリモート MCP 対応のクライアントを使用 |
+| **対応サービス** | 14 チャンネル（下表参照） | TikTok、抖音（Douyin）、WeChat の公式アカウントやチャンネルなど、主要サービスを含む 60 以上のデータソース（[一覧](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)） |
+| **アカウントとプライバシー** | 読み取り専用。ログインセッションは端末内に保存し、外部にアップロードしません。パスワードマネージャーにもアクセスしません | **各サービスの個人アカウントにはアクセスしません** |
+| **料金** | 本体は無料（MIT ライセンス）。文字起こしなどで外部 API を使う場合は、提供元の料金がかかることがあります | 月額料金のない従量制で、クレジットに有効期限はありません。結果が得られたときだけ課金され、0 件の場合やエラーは無料です。SNS の投稿や動画は、強制更新を指定せず、取得から 24 時間以内のキャッシュが使われた場合も無料です（[料金の詳細](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#billing)） |
+
+### 1. オープンソース版を手元の PC で使う
+
+ローカルでコマンドを実行できるエージェントに、次のメッセージを送ります。初回のインストールとアップデートで同じ手順を使えます。
 
 ```
-Install Agent Reach: https://raw.githubusercontent.com/fcmyoo/Agent-Reach/main/docs/install.md
+次の手順に沿って Agent Reach をインストールして。すでに入っていたらアップデートして。
+https://raw.githubusercontent.com/fcmyoo/Agent-Reach/main/docs/install.md
 ```
 
-これをエージェントにコピーするだけ。数分後には、ツイートの閲覧、Redditの検索、Bilibiliの視聴が可能になります。
+詳しい手順は「[無料でローカルにインストール](#無料でローカルにインストール)」をご覧ください。
 
-**すでにインストール済み？1コマンドでアップデート：**
+### 2. インストールせずにクラウド版を使う
+
+リモート MCP に対応し、接続設定を変更できるエージェントには、次のメッセージを送ります。認可画面でご自身が承認した後、エージェントはアカウントの接続を無料で確認します。有料のデータ取得は行いません。
 
 ```
-Update Agent Reach: https://raw.githubusercontent.com/fcmyoo/Agent-Reach/main/docs/update.md
+次の手順に沿って Agent Reach Cloud への接続を設定して。
+https://agent-reach.ai/llms.txt?utm_source=github
+認可画面を開いて、私の承認を待って。承認後は無料のアカウント接続確認を 1 回だけ行って。有料のデータ取得はしないで。
 ```
 
-### ✅ 始める前に知っておきたいこと
+> Web 版やスマホ版の **ChatGPT** や **Claude** などで、エージェントが設定を変更できない場合は、リモート MCP に対応したクライアントの「コネクタ」または「アプリ」の設定に `https://agent-reach.ai/mcp/` を追加し、OAuth で接続を承認します。詳しくは [Web 版エージェント向け OAuth ガイド](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#web)をご覧ください。HTTP API キーでの接続にも対応しています。
 
-| | |
+<details>
+<summary>対応エージェントの一覧を見る</summary>
+
+- **手元で動くエージェント**には、**Claude Code**、**Codex**、**Cursor**、**OpenClaw**、**WorkBuddy** などがあります。ローカルコマンドを実行できればオープンソース版を、リモート MCP に対応していればクラウド版を使えます。
+- **クラウドやデスクトップで使うエージェント**のうち、**Grok Bot**、**Meta Muse**（Muse Code を含む）、**Claude**（Claude Cowork / Desktop / Web）、**ChatGPT**、**Manus**、**Perplexity Computer** などでは、リモート MCP またはカスタムコネクタを通じてクラウド版に接続できます。
+
+</details>
+
+---
+
+## オープンソース版の対応サービス
+
+各サービスへの接続を「チャンネル」と呼びます。現行のオープンソース版には次の 14 チャンネルがあります。
+
+| チャンネル | 区分 | できること | ログインや API キーの要否 |
+|---|---|---|---|
+| github | 標準 | リポジトリの検索と閲覧、README の取得、Issue やプルリクエストの閲覧（コメントを含む） | 不要 |
+| youtube | 標準 | 動画の検索、動画情報や字幕の取得、音声の文字起こし | 文字起こしのみ Groq または OpenAI の API キーが必要 |
+| web | 標準 | Web 検索とページの読み取り（エージェント標準の機能で取得できない場合） | 不要 |
+| v2ex | 標準 | 中国の技術フォーラム V2EX で注目の話題、ノード、投稿と返信、ユーザー情報を閲覧 | 不要 |
+| bilibili | 標準 | 動画の検索、詳細や人気動画の表示、字幕がある場合は最初のパートの字幕を取得 | 字幕の取得時は QR コードでのログインを求められることがあります |
+| reddit | オプション | 投稿の検索、本文や上位コメントの閲覧、サブレディットの新着投稿の確認 | 公開投稿の一部はログイン不要。操作によってはログインが必要 |
+| linkedin | オプション | 求人の検索、募集要項の閲覧 | 公開求人はログイン不要。サイト内検索にはログインが必要 |
+| xiaohongshu | オプション | 小紅書（RedNote）で投稿を検索し、本文やコメントを閲覧 | ログインが必要 |
+| xueqiu | オプション | 中国の株式投資コミュニティ「雪球」でリアルタイムの株価を取得し、銘柄を検索。人気の投稿や銘柄も閲覧可能 | 株価の取得はログイン不要。人気の投稿や銘柄の閲覧にはログインが必要 |
+| boss | オプション | 中国の求人サイト「BOSS直聘」で求人や募集要項を検索 | ログインが必要 |
+| xiaoyuzhou | オプション | 中国のポッドキャストアプリ「小宇宙」の番組を文字起こし | Groq の API キーが必要 |
+| twitter | 試験運用 | X の投稿を検索し、プロフィール、ユーザーの最近の投稿、投稿への返信を表示 | ログインが必要 |
+| facebook | 試験運用 | 検索、ユーザーのプロフィールやページ情報の表示 | ログインが必要 |
+| instagram | 試験運用 | ユーザーの検索、プロフィールや最近の投稿の表示 | ログインが必要 |
+
+- **標準**のチャンネルはインストール時に有効になります。不要なチャンネルを削除しても、アップデートで元に戻ることはありません。
+- **オプション**のチャンネルは「小紅書を追加して」のように名前を指定して追加できます。必要なツールはエージェントがインストールします。
+- **試験運用**のチャンネルは、サービス側が自動アクセスを厳しく制限しているため、予告なく使えなくなることがあります。
+
+> TikTok、抖音（Douyin）、WeChat の公式アカウントやチャンネルを使いたい場合や、手元に実行環境を用意したくない場合は、[Agent Reach Cloud](https://agent-reach.ai/?utm_source=github&utm_medium=readme&utm_content=platforms) から 60 以上のデータソースにアクセスできます。[対応サービスの一覧を見る](https://agent-reach.ai/guide?utm_source=github&utm_medium=readme&utm_content=platforms#tools)
+
+---
+
+## 無料でローカルにインストール
+
+ターミナルでコマンドを実行できるエージェントに、次のメッセージを送ってください。
+
+```
+次の手順に沿って Agent Reach をインストールして。すでに入っていたらアップデートして。
+https://raw.githubusercontent.com/fcmyoo/Agent-Reach/main/docs/install.md
+```
+
+エージェントが Agent Reach のインストール状況を確認し、必要な作業を進めます。
+
+セットアップ中に確認するのは、主に次の 3 点です。
+
+- **コマンドを実行できない場合**は、エージェントの設定でコマンドの実行を許可してください。
+- **uv が入っていない場合**は、エージェントがその旨を伝えてから uv をインストールします。uv はコマンドラインツールのインストールに使うプログラムで、管理者パスワードは不要です。
+- **チャンネルを追加する場合**は、セットアップ後に表示される一覧から選べます。標準で有効になるのは Web、YouTube、GitHub、V2EX、Bilibili です。ほかのチャンネルは後から「小紅書を追加して」と頼んでもかまいません。
+
+普段使っている Chrome が OpenCLI 拡張機能に接続済みなら、サイトによってはログイン状態を引き継げます。別のアカウントを使うときはエージェントに伝えてください。ログイン画面が開いたら、ご自身でログインしてください。エージェントが代わりにログインしたり、パスワードを尋ねたりすることはありません。
+
+> ⚠️ PyPI の同名パッケージ `agent-reach` はこのプロジェクトとは無関係です。インストールには install.md に記載の GitHub の URL を使ってください。
+
+---
+
+## チャンネルの追加・更新・削除
+
+Agent Reach は、各チャンネルの専用ツールや設定、ログインセッションを手元の PC の `~/.agent-reach/` に保存します。
+
+設定の変更やアップデートも、エージェントに直接頼めます。
+
+| 依頼の例 | エージェントが行うこと |
 |---|---|
-| 💰 **完全無料** | すべてのツールはオープンソース、すべてのAPIは無料。唯一のコストはサーバープロキシ（月額$1）の可能性のみ — ローカルPCでは不要 |
-| 🔒 **プライバシー安全** | Cookieはローカルに保存。アップロードされることはありません。完全オープンソース — いつでも監査可能 |
-| 🔄 **常に最新** | 上流ツール（yt-dlp、twitter-cli、rdt-cli、Jina Reader等）を定期的に追跡・更新 |
-| 🤖 **あらゆるエージェントに対応** | Claude Code、OpenClaw、Cursor、Windsurf… コマンドを実行できるすべてのエージェント |
-| 🩺 **組み込み診断** | `agent-reach doctor` — 1コマンドで何が動き、何が動かないか、どう修正するかを表示 |
+| 「Agent Reach で今使えるチャンネルを教えて」 | 現在使えるチャンネルと、以前は使えていたのに動かなくなったチャンネルを調べます |
+| 「小紅書を追加して」／「小紅書を削除して」 | 追加時は必要なツールをインストールしてチャンネルを有効にします。削除時はそのサイトのセッションと専用ツールも削除します |
+| 「小紅書のログインが切れた」／「アカウントを切り替えて」／「ログアウトして」 | 再ログインやアカウントの切り替えには専用ウィンドウを開きます。ログアウト時は該当サイトのセッションを消去します |
+| 「Agent Reach をアップデートして」 | 本体と各チャンネルのツールをまとめて更新し、追加の作業があれば案内します |
+| 「Agent Reach をアンインストールして」 | 削除対象の一覧を表示し、確認を得てから削除します |
+| 「別の AI でも使えるようにして」 | 指定した AI からも Agent Reach の使い方を参照できるようにします |
 
----
-
-## 対応プラットフォーム
-
-| プラットフォーム | 機能 | セットアップ | 備考 |
-|-----------------|------|:----------:|------|
-| 🌐 **Web** | 閲覧 | 設定不要 | 任意のURL → クリーンなMarkdown（[Jina Reader](https://github.com/jina-ai/reader) ⭐9.8K） |
-| 🐦 **Twitter/X** | 閲覧・検索 | 設定不要 / Cookie | 単一ツイートはすぐに閲覧可能。Cookieで検索、タイムライン、投稿が解放（[twitter-cli](https://github.com/public-clis/twitter-cli)） |
-| 📕 **小紅書** | 閲覧・検索・コメント | OpenCLI / Cookie | OpenCLI はユーザー管理の既存 Chrome セッションだけを使用。MCP/旧ツールは Cookie-Editor を使用 |
-| 💼 **LinkedIn** | Jina Reader（公開ページ） | プロフィール、企業、求人検索 | エージェントに「LinkedInの設定を手伝って」と伝えてください |
-| 💬 **WeChat記事** | 検索 + 閲覧 | 設定不要 | WeChat公式アカウント記事の検索+閲覧（完全Markdown）（[Exa](https://exa.ai) + [Camoufox](https://github.com/daijro/camoufox)（オプション）） |
-| 💻 **V2EX** | 人気トピック・ノードトピック・トピック詳細+返信・ユーザープロフィール | 設定不要 | 公開JSON API、認証不要。技術コミュニティのコンテンツに最適 |
-| 📈 **雪球（Xueqiu）** | 株価・検索・人気投稿・人気銘柄 | 設定不要 | 公開APIで自動セッションCookie、ログイン不要 |
-| 🎙️ **小宇宙Podcast** | 文字起こし | 無料APIキー | Podcast音声 → Groq Whisper（無料）による完全テキスト文字起こし |
-| 🔍 **Web検索** | 検索 | 自動設定 | インストール時に自動設定、無料、APIキー不要（[Exa](https://exa.ai)、[mcporter](https://github.com/nicepkg/mcporter)経由） |
-| 📦 **GitHub** | 閲覧・検索 | 設定不要 | [gh CLI](https://cli.github.com) 搭載。公開リポジトリはすぐ使える。`gh auth login`でFork、Issue、PRが解放 |
-| 📺 **YouTube** | 閲覧・**検索** | 設定不要 | 字幕 + 1800以上の動画サイトでの検索（[yt-dlp](https://github.com/yt-dlp/yt-dlp) ⭐148K） |
-| 📺 **Bilibili** | 閲覧・**検索** | 設定不要 | [bili-cli](https://github.com/public-clis/bilibili-cli) で検索・動画情報（ログイン不要）、字幕は OpenCLI。yt-dlp は Bilibili の 412 制限により使用しません |
-| 📡 **RSS** | 閲覧 | 設定不要 | 任意のRSS/Atomフィード（[feedparser](https://github.com/kurtmckee/feedparser) ⭐2.3K） |
-| 📖 **Reddit** | 検索・閲覧 | Cookie | 2024年以降認証が必要 — インストール後 `rdt login` を実行（[rdt-cli](https://github.com/public-clis/rdt-cli)） |
-
-> **セットアップレベル：** 設定不要 = インストールしてすぐ使える · 自動設定 = インストール時に処理 · mcporter = MCPサービスが必要 · Cookie = ブラウザからエクスポート · プロキシ = 月額$1
-
----
-
-## クイックスタート
-
-以下をAIエージェント（Claude Code、OpenClaw、Cursor等）にコピーしてください：
-
-```
-Install Agent Reach: https://raw.githubusercontent.com/fcmyoo/Agent-Reach/main/docs/install.md
-```
-
-エージェントが自動でインストールし、環境を検出し、何が使えるかを教えてくれます。
-
-> 🔄 **すでにインストール済み？** 1コマンドでアップデート：
-> ```
-> Update Agent Reach: https://raw.githubusercontent.com/fcmyoo/Agent-Reach/main/docs/update.md
-> ```
+うまく動かないときは、エージェントがどのサービスで何が起きたのか、次に何をすればよいのかを案内します。よくある問題と解決方法は[トラブルシューティング](troubleshooting.md)にまとめています。
 
 <details>
-<summary>手動インストール</summary>
+<summary>開発者向けの CLI 使用例を見る</summary>
 
 ```bash
-pip install https://github.com/fcmyoo/Agent-Reach/archive/main.zip
-agent-reach install --env=auto           # 読み取り専用チェック（デフォルト）
-agent-reach install --env=auto --system  # システム変更を明示的に許可した場合のみ
-```
-</details>
-
-<details>
-<summary>Skillとしてインストール（Claude Code / OpenClaw / Skills対応の任意のエージェント）</summary>
-
-```bash
-npx skills add fcmyoo/Agent-Reach@agent-reach
+agent-reach channels                          # チャンネルの一覧と機能を表示
+agent-reach youtube search "LLM agents"       # agent-reach <channel> <action> [args]
+agent-reach read https://www.v2ex.com/t/123   # リンクからチャンネルを自動選択
 ```
 
-Skillインストール後、エージェントは`agent-reach` CLIが利用可能かを自動検出し、必要に応じてインストールします。
-
-> `agent-reach install --system` を明示的に許可した場合のみ、Skill は自動登録されます。デフォルトの `agent-reach install` は読み取り専用です。
 </details>
 
 ---
 
-## すぐに使える機能
+## セキュリティとログイン
 
-設定不要 — エージェントに伝えるだけ：
+- **検索と読み取り専用**です。投稿やコメント、いいね、メッセージの送信は行いません。
+- **ログインセッションは端末内に保存**し、外部にはアップロードしません。ブラウザを使うチャンネルは、手元の PC からのみアクセスできる専用ブラウザで動作します。通常はバックグラウンドで動き、ログイン時だけウィンドウが開きます。普段使っている Chrome が OpenCLI 拡張機能に接続されている場合に限り、サイトの初回利用時にそのサイトの Cookie だけを専用ブラウザに引き継げます。拡張機能が未接続なら、専用ブラウザに保存済みのセッションを使います。普段の Chrome には変更を加えず、パスワードマネージャーにもアクセスしません。詳しくは[セッション設定](../agent_reach/skill/references/sessions.md)をご覧ください。
+- **サブアカウントの利用をおすすめします。** Chrome でメインアカウントにログインしていると、そのセッションを引き継ぐことがあります。サービスによっては自動アクセスに使ったアカウントが制限されるため、アカウントを切り替えたいときはエージェントに伝えてください。
+- **個人アカウントを使わずに済ませたい場合**は、Agent Reach チームが運用する [Agent Reach Cloud](https://agent-reach.ai/?utm_source=github&utm_medium=readme&utm_content=security) を利用できます。クラウド版は各サービスの個人アカウントにアクセスしません。
+- **API キーはチャットに貼り付けないでください。** Groq のキーを設定するには、手元のターミナルで`agent-reach configure groq-key` を実行して入力してください。
 
-- 「このリンクを読んで」→ `curl https://r.jina.ai/URL` で任意のWebページ
-- 「このGitHubリポジトリは何？」→ `gh repo view owner/repo`
-- 「この動画の内容は？」→ `yt-dlp --dump-json URL` で字幕取得
-- 「このツイートを読んで」→ `TWITTER_AUTH_TOKEN` / `TWITTER_CT0` を設定してから `twitter tweet URL`
-- 「このRSSを購読して」→ `feedparser` でフィード解析
-- 「GitHubでLLMフレームワークを検索して」→ `gh search repos "LLM framework"`
+### 🗑️ アンインストール
 
-**コマンドを覚える必要はありません。** エージェントがSKILL.mdを読み、何を呼び出すべきか理解します。
-
----
-
-## 必要に応じてアンロック
-
-使わない？設定しなくてOK。すべてのステップはオプションです。
-
-### 🍪 Cookie — 無料、2分
-
-エージェントに「Twitterのクッキーの設定を手伝って」と伝えてください —
-Cookie-Editor による手動エクスポートを案内します。保存した値は
-`agent-reach doctor` が設定の有無を確認するためだけに使われ、doctor は
-`twitter status` を実行しません。上流の `twitter` コマンドには
-`TWITTER_AUTH_TOKEN` と `TWITTER_CT0` を明示的に設定してください。
-
-### 🌐 プロキシ — 月額$1、サーバーのみ
-
-通常はプロキシ不要です。ネットワーク上で Reddit/Twitter が遮断されている場合のみ、プロキシを設定してください。Bilibili は bili-cli を使用します。
-
-> ローカルPCではプロキシは不要です。Reddit検索はプロキシなしでもrdt-cliで無料で動作します。
+エージェントに「Agent Reach をアンインストールして」と伝えると、まず削除対象の一覧が表示されます。内容を確認して承認すると、Agent Reach が導入したものだけを削除します。ほかのファイルやブラウザには手を加えません。最後にプログラム本体の削除方法が案内されます。
 
 ---
 
-## 一目でわかるステータス
+## ⭐ 今後のメンテナンスについて
 
-```
-$ agent-reach doctor
+Agent Reach は私も毎日使っています。これからもこまめに手を入れていきます。
 
-👁️  Agent Reach ステータス
-========================================
+- 皆さんからのリクエストをもとに、対応サービスを少しずつ増やします。
+- どのチャンネルも**安定して動き、使いやすく、無料で使える**ように工夫します。
+- サービス側の仕様が変わって動かなくなったときは、できるだけ早く直します。
 
-✅ 利用可能:
-  ✅ GitHubリポジトリとコード — 公開リポジトリの閲覧・検索可能
-  ✅ YouTube動画字幕 — yt-dlp
-  ✅ Bilibili検索・動画情報 — bili-cli（字幕は OpenCLI）
-  ✅ RSS/Atomフィード — feedparser
-  ✅ Webページ（任意のURL） — Jina Reader API
-
-🔍 検索（無料Exaキーで解放）:
-  ⬜ Webセマンティック検索 — exa.aiで無料キーを取得
-
-🔧 設定可能:
-  ⚠️  Twitter/X — doctor は明示的な認証情報の有無だけを確認。上流CLIには環境変数が必要
-  ✅ Reddit投稿とコメント — rdt-cliで検索+閲覧（無料、プロキシ不要）
-  ⬜ 小紅書ノート — OpenCLI は既存セッションのみ。それ以外は Cookie-Editor で MCP/旧ツールを設定
-
-ステータス: 9チャンネル中6チャンネルが利用可能
-```
+また使いたいと思ったときに見つけやすいように、このリポジトリにスターを付けておくと便利です。⭐
 
 ---
 
-## 設計思想
+## 謝辞
 
-**Agent Reach はスキャフォールディングツールであり、フレームワークではありません。**
+[OpenCLI](https://github.com/jackwener/opencli) · [bili-cli](https://github.com/public-clis/bilibili-cli) · [boss-agent-cli](https://github.com/can4hou6joeng4/boss-agent-cli) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [Jina Reader](https://github.com/jina-ai/reader) · [Exa](https://exa.ai)
 
-新しいエージェントを立ち上げるたびに、ツールを探し、依存関係をインストールし、設定をデバッグする時間がかかります — Twitterを読むには何を使う？Redditのブロックをどう回避する？YouTubeの字幕をどう抽出する？毎回、同じ作業を繰り返すことになります。
+## お問い合わせ・協業
 
-Agent Reach はシンプルなことを1つだけ行います：**ツールの選定と設定の判断をあなたの代わりに行います。**
-
-インストール後、エージェントは上流ツール（twitter-cli、rdt-cli、xhs-cli、yt-dlp、mcporter、gh CLI等）を直接呼び出します — 間にラッパーレイヤーはありません。
-
-### 🔌 すべてのチャンネルはプラグ可能
-
-各プラットフォームは上流ツールに対応しています。**気に入らなければ差し替えるだけ。**
-
-```
-channels/
-├── web.py          → Jina Reader     ← Firecrawl、Crawl4AIなどに差し替え可能…
-├── twitter.py      → twitter-cli      ← 公式APIなどに差し替え可能…
-├── youtube.py      → yt-dlp          ← YouTube API、Whisperなどに差し替え可能…
-├── github.py       → gh CLI          ← REST API、PyGithubなどに差し替え可能…
-├── bilibili.py     → bili-cli ▸ OpenCLI ▸ 検索 API（yt-dlp は 412 制限により退役）
-├── reddit.py       → OpenCLI ▸ rdt-cli（ログイン状態が必要）
-├── xiaohongshu.py  → OpenCLI ▸ xiaohongshu-mcp ▸ xhs-cli
-├── linkedin.py     → linkedin-mcp    ← LinkedIn APIに差し替え可能…
-├── rss.py          → feedparser      ← atomaなどに差し替え可能…
-├── exa_search.py   → mcporter MCP    ← Tavily、SerpAPIなどに差し替え可能…
-└── __init__.py     → チャンネルレジストリ（doctor チェック用）
-```
-
-各チャンネルファイルは、上流ツールがインストールされ動作しているかをチェックするだけです（`agent-reach doctor` 用の `check()` メソッド）。実際の閲覧や検索は上流ツールを直接呼び出して行います。
-
-### 現在のツール選定
-
-| シナリオ | ツール | 理由 |
-|----------|--------|------|
-| Webページ閲覧 | [Jina Reader](https://github.com/jina-ai/reader) | ⭐9.8K、無料、APIキー不要 |
-| ツイート閲覧 | [twitter-cli](https://github.com/public-clis/twitter-cli) | 2.1K Star、Cookie認証、検索/閲覧/タイムライン/長文 |
-| YouTube 字幕 + 検索 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | YouTube と対応動画サイト向け（Bilibili には使用しません） |
-| Bilibili | [bili-cli](https://github.com/public-clis/bilibili-cli) ▸ OpenCLI ▸ 検索 API | yt-dlp は 412 制限で退役。bili-cli はログイン不要で検索・閲覧可能 |
-| Web検索 | [Exa](https://exa.ai)（[mcporter](https://github.com/nicepkg/mcporter)経由） | AIセマンティック検索、MCP統合、APIキー不要 |
-| GitHub | [gh CLI](https://cli.github.com) | 公式ツール、認証後フルAPI |
-| RSS閲覧 | [feedparser](https://github.com/kurtmckee/feedparser) | Pythonエコシステムの標準、⭐2.3K |
-| 小紅書 | [OpenCLI](https://github.com/jackwener/opencli)（デスクトップ）▸ [xiaohongshu-mcp](https://github.com/xpzouying/xiaohongshu-mcp)（サーバー）▸ xhs-cli | OpenCLI は既存のユーザー管理セッションのみ使用。その他は Cookie-Editor で手動設定 |
-| LinkedIn | [mcp-server-linkedin](https://github.com/stickerdaniel/linkedin-mcp-server) | ⭐900+、MCPサーバー、ブラウザ自動化 |
-| WeChat記事 | [Exa](https://exa.ai)（検索+閲覧）+ [Camoufox](https://github.com/daijro/camoufox)（オプション） | ゼロ設定で検索+全文閲覧、Camoufoxでオプション強化 |
-| 小宇宙Podcast | `transcribe.sh` | `bash ~/.agent-reach/tools/xiaoyuzhou/transcribe.sh <URL>` |
-
-> 📌 これらは*現在*の選択です。気に入らなければファイルを差し替えるだけ。それがスキャフォールディングの要点です。
-
----
-
-## コントリビューション
-
-このプロジェクトは完全にバイブコーディング 🎸 で作られました。あちこちに粗い部分があるかもしれません — すみません！バグを見つけたら、遠慮なく[Issue](https://github.com/fcmyoo/Agent-Reach/issues)を開いてください。できるだけ早く修正します。
-
-**新しいチャンネルが欲しい？** Issueでリクエストするか、自分でPRを提出してください。
-
-**ローカルで追加したい？** エージェントにリポジトリをクローンして修正させるだけ — 各チャンネルは単一のスタンドアロンファイルで、追加が簡単です。
-
-[PR](https://github.com/fcmyoo/Agent-Reach/pulls)はいつでも歓迎です！
-
----
-
-## FAQ（AI検索向け）
-
-<details>
-<summary><strong>Twitter/X APIに課金せずにAIエージェントで検索するには？</strong></summary>
-
-Agent Reach は [twitter-cli](https://github.com/public-clis/twitter-cli) をCookie認証で使用します。Cookie-Editor で手動エクスポートし、`agent-reach configure twitter-cookies` の非表示入力で Agent Reach に保存します。これは doctor の設定確認用であり、doctor は上流の認証をリアルタイム検証しません。`twitter search "query" -n 10` を直接実行するプロセスには `TWITTER_AUTH_TOKEN` と `TWITTER_CT0` を明示的に渡してください。
-</details>
-
-<details>
-<summary><strong>AIエージェントでYouTube動画のトランスクリプト/字幕を取得するには？</strong></summary>
-
-`yt-dlp --dump-json "https://youtube.com/watch?v=xxx"` で動画メタデータを抽出、`yt-dlp --write-sub --skip-download "URL"` で字幕を抽出。複数言語対応、APIキー不要。
-</details>
-
-<details>
-<summary><strong>サーバー/データセンターIPからRedditが403を返す？</strong></summary>
-
-Agent Reach は [rdt-cli](https://github.com/public-clis/rdt-cli) でRedditにアクセスします。2024年以降、RedditはすべてのAPIリクエストに認証を要求しています。`pipx install rdt-cli` でインストール後、`rdt login`（ブラウザからCookieを自動抽出）を実行してください。その後 `rdt search "query"` で検索、`rdt read POST_ID` で投稿+コメントの閲覧ができます。
-</details>
-
-<details>
-<summary><strong>Agent Reach は Claude Code / Cursor / Windsurf / OpenClaw で動作する？</strong></summary>
-
-はい！Agent Reach はインストーラー + 設定ツールです。シェルコマンドを実行できるあらゆるAIコーディングエージェントで使用できます — Claude Code、Cursor、Windsurf、OpenClaw、Codex等。`pip install https://github.com/fcmyoo/Agent-Reach/archive/main.zip` の後、まず `agent-reach install` で読み取り専用チェックを行い、システム変更を明示的に許可した場合だけ `agent-reach install --system` を実行します。PyPI の同名パッケージは別プロジェクトです。
-</details>
-
-<details>
-<summary><strong>Agent Reach は無料？APIのコストは？</strong></summary>
-
-100%無料でオープンソース。すべてのバックエンド（twitter-cli、rdt-cli、OpenCLI、bili-cli、yt-dlp、Jina Reader、Exa）は有料APIキーが不要な無料ツールです。ネットワーク上で特定サイトが遮断されている場合のみ、プロキシ費用が発生することがあります。
-</details>
-
-<details>
-<summary><strong>Twitter APIの無料代替 — Webスクレイピング用</strong></summary>
-
-Agent Reach はtwitter-cliを使用し、Cookie認証でTwitterにアクセスします — ブラウザセッションと同じです。API料金なし、レート制限のティアなし、開発者アカウント不要。検索、ツイート閲覧、プロフィール閲覧、タイムラインに対応。
-</details>
-
-<details>
-<summary><strong>小紅書のコンテンツをプログラムで読むには？</strong></summary>
-
-Agent Reach は小紅書へのログインを代行せず、ブラウザ Cookie も読み取りません。OpenCLI はユーザーが既に所有・管理している Chrome セッションだけを使用します。既存セッションがない場合は自動ログインせず、Cookie-Editor で手動エクスポートして xiaohongshu-mcp または旧ツールを設定してください。`agent-reach configure xhs-cookies` は OpenCLI / Chrome に Cookie を注入しません。
-</details>
-
----
-
-## クレジット
-
-[twitter-cli](https://github.com/public-clis/twitter-cli) · [rdt-cli](https://github.com/public-clis/rdt-cli) · [xhs-cli](https://github.com/jackwener/xiaohongshu-cli) · [Jina Reader](https://github.com/jina-ai/reader) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [Exa](https://exa.ai) · [feedparser](https://github.com/kurtmckee/feedparser) · [mcp-server-linkedin](https://github.com/stickerdaniel/linkedin-mcp-server)
-
-## お問い合わせ
-
-- 📧 **メール:** pnt01@foxmail.com
-- 🐦 **Twitter/X:** [@Neo_Reidlab](https://x.com/Neo_Reidlab)
-
-コラボレーションやご質問は、WeChatで追加してください — コミュニティグループにご招待します：
+- **使い方の質問・コミュニティ**：不具合の報告や新しいチャンネルのリクエストは [GitHub Issues](https://github.com/fcmyoo/Agent-Reach/issues) まで。普段の交流は [Discord コミュニティ](https://discord.gg/FN6hpGrYKg) へお気軽にどうぞ。
+- **協業のご相談・雑談**：X（[**@iamneopan**](https://x.com/iamneopan)）で気軽に声をかけていただくか、**neo@agent-reach.ai** までメール、または下の QR コードから WeChat で友だち追加してください（申請時に取り組んでいることを一言添えてもらえると嬉しいです。もし WeChat の追加制限でうまくいかない場合は、メールか X の DM で WeChat ID を送っていただければこちらから追加します）：
 
 <p align="center">
   <img src="wechat-group-qr.jpg" width="280" alt="WeChat QR">
+  &nbsp;&nbsp;
+  <a href="https://discord.gg/FN6hpGrYKg"><img src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join the Agent Reach Discord community"></a>
+  &nbsp;&nbsp;
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/X-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="X @iamneopan"></a>
 </p>
 
-> バグ報告や機能リクエストは [GitHub Issues](https://github.com/fcmyoo/Agent-Reach/issues) をご利用ください — 追跡が容易です。
+## 公式サイトとインストール元
+
+- **公式サイトとリモート MCP サービスのドメイン**は [**`https://agent-reach.ai`**](https://agent-reach.ai) だけです。`agentreach.cfd` や `agentreach.net` など、よく似たドメインは本プロジェクトとは無関係です。非公式サイトでは API キーを入力したり、支払いをしたりしないでください。
+- **PyPI の同名パッケージにご注意ください。** PyPI の `agent-reach` は別の開発者が管理するプロジェクトです。`pip` で PyPI からインストールしないでください。ローカル版には GitHub の公式リリースを使います（`uv tool install https://github.com/fcmyoo/Agent-Reach/releases/latest/download/agent-reach.zip`）。手順は [docs/install.md](install.md) にあります。クラウド版には [**`https://agent-reach.ai`**](https://agent-reach.ai) から接続できます。
+
+## 暗号資産関連のなりすましにご注意ください
+
+Agent Reach は、公式トークンやコインの発行、投資商品の販売、手数料の分配を行っていません。ウォレットを接続する機能も、Solana や Pump.fun での公式プロジェクトもありません。Agent Reach の名称、GitHub の URL、作者の名前を使った暗号資産プロジェクトは、いずれもこのリポジトリとは無関係です。メッセージや投稿で手数料の受け取りを案内されても、リンク先でウォレットを接続したり、受け取りを申請したりしないでください。
 
 ## ライセンス
 
 [MIT](../LICENSE)
 
-## Star History
+## 関連リンク
 
-[![Star History Chart](https://api.star-history.com/svg?repos=fcmyoo/Agent-Reach&type=Date&v=20260309)](https://star-history.com/#fcmyoo/Agent-Reach&Date)
+[Agent Skills Hub](https://agentskillshub.top/) — セキュリティ評価や品質スコアを参考に、Claude スキルや MCP サーバーを探せます。13 万 3,000 件以上の全項目を 8 時間ごとに更新しています。
+
+[AtomGit ミラー](https://atomgit.com/qq_51337814/Agent-Reach) — Agent Reach と同期している AtomGit 上のミラーです。
+
+## GitHub スター数の推移
+
+<a href="https://www.star-history.com/?type=date&repos=fcmyoo%2FAgent-Reach"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=fcmyoo/Agent-Reach&type=date&theme=dark&legend=top-left&sealed_token=K3_u-LJQTVURYu-38Tqa_VWJOSqMf_HbAw-QKSdGwEq6seqznugdIpXdSeztEdOutT40IBXwVxTmg8wS_OSygb5UWf1x8e-Fai6aygrjq6QH8vU09EcqQCN7atp-76HmxX-j9fnZ9NiSrLDNzK98TnXBFJ_Wb_y80I0nWr3O8DdGnLXFhAJgoNK3Jz8D" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=fcmyoo/Agent-Reach&type=date&legend=top-left&sealed_token=P2746KOq7grpS8Q-nrqEzci1-Z0-dOw-M3KEqju-l3TyF24NMyRDR7TnxdReJWlXyomoT4mjjqC28-2-c2G6CnzmS1hgYdEDiGPmLkmEqKP5tgjORXshdrUFxoSxTqmIKEMFFmGZUX1v3ec-q_XMyftTVWzluiQH7CvKoZ1uDKU3PJN05mO22u7qlLeG" /><img alt="Star History Chart" src="https://api.star-history.com/chart?repos=fcmyoo/Agent-Reach&type=date&legend=top-left&sealed_token=P2746KOq7grpS8Q-nrqEzci1-Z0-dOw-M3KEqju-l3TyF24NMyRDR7TnxdReJWlXyomoT4mjjqC28-2-c2G6CnzmS1hgYdEDiGPmLkmEqKP5tgjORXshdrUFxoSxTqmIKEMFFmGZUX1v3ec-q_XMyftTVWzluiQH7CvKoZ1uDKU3PJN05mO22u7qlLeG" /></picture></a>
